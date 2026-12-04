@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'io.github.testmaster7'
-version = '1.0.2+1.21.11'
+version = '1.0.4+1.21.11'
 
 dependencies {
     minecraft 'com.mojang:minecraft:1.21.11'

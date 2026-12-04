@@ -26,7 +26,8 @@ public final class LegacySprint implements ClientModInitializer {
 
     public static void onKeyPressed(long window, InputUtil.Key key) {
         MinecraftClient client = MinecraftClient.getInstance();
-        if (window == client.getWindow().getHandle() && toggle != null && !toggle.isUnbound() && client.currentScreen == null && client.player != null
+        if (window == client.getWindow().getHandle() && toggle != null && !toggle.isUnbound()
+                && client.currentScreen == null && client.player != null
                 && key.equals(KeyBindingHelper.getBoundKeyOf(toggle))) {
             enabled = !enabled;
         }
@@ -37,7 +38,7 @@ public final class LegacySprint implements ClientModInitializer {
         toggle = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.legacy_sprint.toggle",
                 InputUtil.Type.KEYSYM,
-                GLFW.GLFW_KEY_F8,
+                GLFW.GLFW_KEY_I,
                 KeyBinding.Category.create(Identifier.of(MOD_ID, "controls"))
         ));
 
