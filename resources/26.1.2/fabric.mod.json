@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "legacy_sprint",
+  "version": "1.0.4+26.1.2",
+  "name": "Legacy Sprint",
+  "description": "Auto-sprint on join and after respawn. Press I by default to toggle it. Discord: discord.gg/1989xcpvp",
+  "authors": [
+    "testmaster7"
+  ],
+  "contact": {
+    "sources": "https://github.com/testmaster7/Legacy-Sprint",
+    "homepage": "https://discord.gg/1989xcpvp"
+  },
+  "icon": "assets/legacy_sprint/icon.png",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "io.github.testmaster7.legacysprint.LegacySprint"
+    ]
+  },
+  "mixins": [
+    "legacy_sprint.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "=26.1.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
