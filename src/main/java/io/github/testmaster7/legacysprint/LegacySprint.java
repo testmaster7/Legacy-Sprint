@@ -2,44 +2,44 @@ package io.github.testmaster7.legacysprint;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.option.KeyBinding;
-import net.minecraft.client.util.InputUtil;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
-import net.minecraft.util.Identifier;
-import org.lwjgl.glfw.GLFW;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.KeyMapping;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
+import net.minecraft.resources.Identifier;
+import com.mojang.blaze3d.platform.InputConstants;
 
 public final class LegacySprint implements ClientModInitializer {
     private static final String MOD_ID = "legacy_sprint";
-    private static final Text HUD_LABEL = Text.literal("Sprint Toggled").formatted(Formatting.ITALIC);
-    private static KeyBinding toggle;
+    private static final Component HUD_LABEL = Component.literal("Sprint Toggled").withStyle(ChatFormatting.ITALIC);
+    private static KeyMapping toggle;
     private static boolean enabled = true;
-    private static ClientPlayerEntity lastPlayer;
+    private static LocalPlayer lastPlayer;
 
     public static boolean isEnabled() {
         return enabled;
     }
 
-    public static void onKeyPressed(long window, InputUtil.Key key) {
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (window == client.getWindow().getHandle() && toggle != null && !toggle.isUnbound()
-                && client.currentScreen == null && client.player != null
-                && key.equals(KeyBindingHelper.getBoundKeyOf(toggle))) {
+    public static void onKeyPressed(long window, InputConstants.Key key) {
+        Minecraft client = Minecraft.getInstance();
+        if (window == client.getWindow().handle() && toggle != null && !toggle.isUnbound()
+                && client.gui.screen() == null && client.player != null
+                && key.equals(KeyMappingHelper.getBoundKeyOf(toggle))) {
             enabled = !enabled;
         }
     }
 
     @Override
     public void onInitializeClient() {
-        toggle = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+        toggle = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.legacy_sprint.toggle",
-                InputUtil.Type.KEYSYM,
-                GLFW.GLFW_KEY_I,
-                KeyBinding.Category.create(Identifier.of(MOD_ID, "controls"))
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_I,
+                KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "controls"))
         ));
 
         ClientTickEvents.START_CLIENT_TICK.register(client -> {
@@ -50,10 +50,10 @@ public final class LegacySprint implements ClientModInitializer {
         });
 
         HudElementRegistry.addLast(
-                Identifier.of(MOD_ID, "sprint_toggled"), (context, tickCounter) -> {
-                    MinecraftClient client = MinecraftClient.getInstance();
-                    if (enabled && client.player != null && !client.options.hudHidden) {
-                        context.drawTextWithShadow(client.textRenderer, HUD_LABEL, 5, 7, 0xFFAAAAAA);
+                Identifier.fromNamespaceAndPath(MOD_ID, "sprint_toggled"), (context, tickCounter) -> {
+                    Minecraft client = Minecraft.getInstance();
+                    if (enabled && client.player != null && !client.gui.hud.isHidden()) {
+                        context.text(client.font, HUD_LABEL, 5, 7, 0xFFAAAAAA);
                     }
                 });
     }

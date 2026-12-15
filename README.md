@@ -1,19 +1,17 @@
-# Legacy-Sprint
-Legacy Sprint enables auto-sprint when you join a world or server and again when you respawn. The top-left *Sprint Toggled* label shows when it’s active. Press **I** by default to toggle it.
+# Legacy Sprint · Fabric 26.3
 
-[discord.gg/1989xcpvp](https://discord.gg/1989xcpvp)
+[Download legacy-sprint-1.0.4+26.3.jar](https://github.com/testmaster7/Legacy-Sprint/releases/download/v1.0.4-mc26.3/legacy-sprint-1.0.4%2B26.3.jar) · [Discord](https://discord.gg/1989xcpvp) · [Other releases](https://github.com/testmaster7/Legacy-Sprint/releases)
 
-## Use
+Auto-sprint on join and after respawn. Press I by default to toggle it. Discord: discord.gg/1989xcpvp
 
-Install the mod and Fabric API in a Minecraft 1.21.11 Fabric instance. Press
-**I** in-game to enable or disable auto-sprint. Change the binding under
-**Options → Controls → Key Binds → Legacy Sprint**.
+I toggles automatic sprint.
 
-Minecraft starts sprinting whenever movement and vanilla sprint conditions
-allow it. The top-left **Sprint Toggled** label indicates that auto-sprint is on.
-Auto-sprint starts enabled on join and re-enables after respawn.
+## Install
+
+Use Minecraft Java 26.3, Java 25, Fabric Loader 0.20.1 or newer and [Fabric API for 26.3](https://modrinth.com/mod/fabric-api/versions?g=26.3&l=fabric). Place the matching JAR and Fabric API in the profile's mods folder. Keep one version per mod. Rebind overlapping shortcuts under Controls.
 
 ## Build
 
-Use JDK 21. Run `gradlew.bat build` on Windows or `./gradlew build` on macOS
-and Linux. The mod JAR goes in `build/libs`.
+Run `python3 build.py` with JDK 25, Python 3.10+ and curl. The script checks dependency hashes and writes the client JAR to `build/`. The Linux launch check uses Xvfb and a separate test-only entrypoint.
+
+26.3 port by testmaster7. [Original source](https://github.com/testmaster7/Legacy-Sprint/tree/670948639297b09683d50f493b214a73a7df8025)
