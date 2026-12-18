@@ -1,4 +1,6 @@
 {
   "key.category.legacy_sprint.controls": "Legacy Sprint",
-  "key.legacy_sprint.toggle": "Toggle Auto Sprint"
+  "key.legacy_sprint.toggle": "Toggle Auto Sprint",
+  "legacy_sprint.ui.54abf78a": "Sprint Toggled",
+  "legacy_sprint.hud": "Sprint Toggled"
 }

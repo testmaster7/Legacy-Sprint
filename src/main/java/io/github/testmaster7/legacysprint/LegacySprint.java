@@ -15,7 +15,7 @@ import org.lwjgl.glfw.GLFW;
 
 public final class LegacySprint implements ClientModInitializer {
     private static final String MOD_ID = "legacy_sprint";
-    private static final Text HUD_LABEL = Text.literal("Sprint Toggled").formatted(Formatting.ITALIC);
+    private static final Text HUD_LABEL = Text.translatable("legacy_sprint.hud").formatted(Formatting.ITALIC);
     private static KeyBinding toggle;
     private static boolean enabled = true;
     private static ClientPlayerEntity lastPlayer;
